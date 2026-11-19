@@ -286,7 +286,9 @@ section() { # tag attrs file
 }
 
 build_prompt() { # reviewer [max diff bytes]
-  local prev="$REVIEWS/$PREFIX-$((ROUND - 1))-summary.md" size trunc="" cap="${2:-$LOOP_MAX_DIFF_BYTES}"
+  # Each reviewer sees only its own verdict from the last round, never the merged summary or another
+  # reviewer's verdict, so every opinion stays independent. A reviewer new to this round sees none.
+  local prev="$REVIEWS/$PREFIX-$((ROUND - 1))-$(slug "$1").json" size trunc="" cap="${2:-$LOOP_MAX_DIFF_BYTES}"
   {
     cat "$CORE/review-prompt.md"
     printf '\n<run>\nreviewer: %s\nphase: %s\nround: %s\nspec_dir: %s\nbase: %s (merge-base %s)\nhead: %s%s\n</run>\n' \
@@ -295,13 +297,14 @@ build_prompt() { # reviewer [max diff bytes]
     if [ "$PHASE" = code ]; then
       printf 'The version of every changed or deleted file at the merge-base is saved under %s/%s/<path>, where <path> is the repo-relative path. Read those instead of running git show or git diff; a file missing there is new in this change.\n' "$ROOT" "$BASE_DIR"
     fi
+    printf 'Do not open anything under %s/%s/ or %s/.agent-loop/.runs/: they hold other reviewers'"'"' verdicts, and this review must be your own independent opinion.\n' "$ROOT" "$REVIEWS" "$ROOT"
     printf '</review_environment>\n'
     if [ ${#LOOP_RULES_FILES[@]} -gt 0 ]; then
       for f in "${LOOP_RULES_FILES[@]}"; do [ -f "$f" ] && section repo_rules " file=\"$f\"" "$f"; done
     fi
     section spec " file=\"$SPEC_DIR/spec.md\"" "$SPEC_DIR/spec.md"
     section triage_log " file=\"$SPEC_DIR/log.md\"" "$SPEC_DIR/log.md"
-    section previous_round_summary "" "$prev"
+    [ -s "$prev" ] && section your_previous_verdict " round=\"$((ROUND - 1))\"" "$prev"
     if [ "$PHASE" = code ]; then
       printf '\n<test_results command="%s" exit_code="%s">\n' "$LOOP_TEST_CMD" "$TEST_EXIT"
       tail -c 30000 "$RUN/tests.txt"
