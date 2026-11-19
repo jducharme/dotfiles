@@ -53,6 +53,7 @@ Env: LOOP_REVIEWERS    which reviewers run (beats config.sh)
                          before it is stopped and the result kept (default 60)
      LOOP_CLI_HARD_TIMEOUT  watchdog: seconds before a reviewer CLI is stopped regardless (default 1500,
                          i.e. 25m; keep it above LOOP_AGY_TIMEOUT). A stopped reviewer errors (exit 2)
+     LOOP_FRESH          1 = give no reviewer its previous verdict this run, for a first read from scratch
 
 Exit: 0 pass · 1 changes requested · 2 tool/reviewer error · 3 refused by the guard or the account
       check (nothing was sent)
@@ -304,7 +305,7 @@ build_prompt() { # reviewer [max diff bytes]
     fi
     section spec " file=\"$SPEC_DIR/spec.md\"" "$SPEC_DIR/spec.md"
     section triage_log " file=\"$SPEC_DIR/log.md\"" "$SPEC_DIR/log.md"
-    [ -s "$prev" ] && section your_previous_verdict " round=\"$((ROUND - 1))\"" "$prev"
+    [ "${LOOP_FRESH:-0}" != 1 ] && [ -s "$prev" ] && section your_previous_verdict " round=\"$((ROUND - 1))\"" "$prev"
     if [ "$PHASE" = code ]; then
       printf '\n<test_results command="%s" exit_code="%s">\n' "$LOOP_TEST_CMD" "$TEST_EXIT"
       tail -c 30000 "$RUN/tests.txt"
