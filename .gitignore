@@ -1,3 +1,6 @@
 .DS_Store
 # Karabiner writes its own backups into ~/.config/karabiner, which is a symlink to karabiner/
 karabiner/automatic_backups/
+# Python bytecode (the loop's tests create these)
+__pycache__/
+*.pyc

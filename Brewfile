@@ -55,4 +55,3 @@ cask "whatsapp"
 
 # --- Personal
 cask "spotify"
-cask "steam"
