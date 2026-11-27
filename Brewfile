@@ -7,7 +7,7 @@ tap "stablyai/orca"
 cask "displaylink"                 # DisplayLink Manager for the multi-display Anker hub
 
 # --- Virtualization (the greenhouse)
-cask "docker"                      # Docker Desktop: local databases stay off the host
+cask "docker-desktop"              # Docker Desktop: local databases stay off the host
 
 # --- Productivity, vaults & browser
 cask "raycast"
@@ -21,9 +21,10 @@ cask "notion-calendar"
 cask "claude"                      # Claude desktop app
 cask "claude-code"                 # claude: the loop's default author
 cask "codex"                       # codex: OpenAI
+cask "copilot-cli"                 # GitHub Copilot CLI
 cask "antigravity-cli"             # agy: Gemini (replaces the old gemini CLI)
 cask "stablyai/orca/orca"          # Orca: agents across terminals & worktrees
-cask "ollama"                      # local models (the loop's "local" reviewer)
+cask "ollama-app"                  # local models (the loop's "local" reviewer)
 cask "visual-studio-code"          # for browsing code; changes go through the agents
 # Grok Build has no Homebrew package: `./install.sh --grok` runs xAI's installer.
 
@@ -49,7 +50,7 @@ cask "karabiner-elements"
 
 # --- Work & comms
 cask "slack"
-cask "linear-linear"               # Linear (the old "linear" cask is disabled)
+cask "linear"               # Linear (the old "linear" cask is disabled)
 cask "zoom"
 cask "whatsapp"
 
