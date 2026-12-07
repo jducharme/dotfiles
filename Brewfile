@@ -4,7 +4,7 @@
 tap "stablyai/orca"
 
 # --- Peripherals & hardware (the irrigation system)
-cask "displaylink"                 # DisplayLink Manager for the multi-display Anker hub
+# --- cask "displaylink"                 # DisplayLink Manager for the multi-display Anker hub
 
 # --- Virtualization (the greenhouse)
 cask "docker-desktop"              # Docker Desktop: local databases stay off the host
@@ -51,7 +51,7 @@ cask "karabiner-elements"
 # --- Work & comms
 cask "slack"
 cask "linear"               # Linear (the old "linear" cask is disabled)
-cask "zoom"
+# --- cask "zoom"
 cask "whatsapp"
 
 # --- Personal
