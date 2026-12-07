@@ -23,9 +23,9 @@ cask "claude-code"                 # claude: the loop's default author
 cask "codex"                       # codex: OpenAI
 cask "copilot-cli"                 # GitHub Copilot CLI
 cask "antigravity-cli"             # agy: Gemini (replaces the old gemini CLI)
-cask "stablyai/orca/orca"          # Orca: agents across terminals & worktrees
 cask "ollama-app"                  # local models (the loop's "local" reviewer)
 cask "visual-studio-code"          # for browsing code; changes go through the agents
+cask "bb"
 # Grok Build has no Homebrew package: `./install.sh --grok` runs xAI's installer.
 
 # --- Terminal, DB & prompt
